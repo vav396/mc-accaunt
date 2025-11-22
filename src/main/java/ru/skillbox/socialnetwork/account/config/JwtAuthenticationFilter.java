@@ -78,7 +78,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private UUID extractUserIdFromTokenWithoutSignatureCheck(String token) {
         try {
-            // Разделяем токен на части: header.payload.signature
             String[] parts = token.split("\\.");
             if (parts.length != 3) {
                 throw new IllegalArgumentException("Invalid JWT token format");
@@ -109,7 +108,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private String extractToken(HttpServletRequest request) {
         String bearer = request.getHeader("Authorization");
         if (bearer != null && bearer.startsWith("Bearer ")) {
-            return bearer.substring(7); // Удаляем "Bearer "
+            return bearer.substring(7);
         }
         return null;
     }

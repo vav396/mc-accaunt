@@ -6,8 +6,6 @@ import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.concurrent.TimeUnit;
-
 @Configuration
 @EnableCaching
 public class CacheConfig {
@@ -22,8 +20,6 @@ public class CacheConfig {
                 ACCOUNT_STATUS_CACHE
         );
 
-        // Можно настроить TTL (Time To Live) для кэшей
-        // В продакшене лучше использовать Redis с настройкой TTL
         return cacheManager;
     }
 }
