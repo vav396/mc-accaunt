@@ -3,11 +3,10 @@ package ru.skillbox.socialnetwork.account.dto;
 import java.util.UUID;
 
 public class ChangedEmailEvent {
-    private String password;    // пароль
-    private String newEmail;    // новая почта
-    private UUID id;            // айди
+    private String password;
+    private String newEmail;
+    private UUID id;
 
-    // Конструктор, геттеры, сеттеры
     public ChangedEmailEvent(String password, String newEmail, UUID id) {
         this.password = password;
         this.newEmail = newEmail;

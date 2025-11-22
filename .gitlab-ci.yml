@@ -4,9 +4,9 @@ stages:
 
 variables:
   DOCKER_IMAGE: vav396/mc-account:latest
-  SERVER_USER: mvsbx
-  SERVER_HOST: 185.129.146.54
-  SERVER_PORT: 2222
+  SERVER_USER: vav
+  SERVER_HOST: 79.174.81.229
+  SERVER_PORT: 22
 
 # Сборка и публикация образа
 build_image:
@@ -25,7 +25,7 @@ deploy_to_server:
   stage: deploy
   script:
     - echo "🚀 Начинаем безопасное обновление mc-account"
-    - cd /home/mvsbx/infrastructure
+    - cd /home/vav/infrastructure
     - echo "🛑 Останавливаем и удаляем старый контейнер..."
     - docker stop mc-account || true
     - docker rm mc-account || true

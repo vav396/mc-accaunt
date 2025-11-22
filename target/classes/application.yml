@@ -65,4 +65,17 @@ logging:
     file: "%d{yyyy-MM-dd HH:mm:ss} - %-5level - %logger{36} - %msg%n"
 
 springdoc:
-  server-url: http://185.129.146.54:8765/api/v1/account
+  server-url: http://79.174.81.229:8765/api/v1/account
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+    prometheus:
+      enabled: true

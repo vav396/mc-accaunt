@@ -23,7 +23,6 @@ public class JwtClient {
         try {
             return restTemplate.postForObject(url, request, JwtValidationResponse.class);
         } catch (Exception e) {
-            // В случае ошибки — считаем токен невалидным
             return new JwtValidationResponse(false, null);
         }
     }

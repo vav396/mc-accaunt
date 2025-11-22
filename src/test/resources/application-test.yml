@@ -1,0 +1,17 @@
+# Отключаем всё, что не нужно в тестах
+spring:
+  liquibase:
+    enabled: false
+
+  cloud:
+    discovery:
+      enabled: false
+
+eureka:
+  client:
+    enabled: false
+
+# Для безопасности
+test:
+  database:
+    replace: NONE
