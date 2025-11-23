@@ -1,5 +1,6 @@
 package ru.skillbox.socialnetwork.account.config;
 
+// Ответ от MC-AUTH
 class JwtValidationResponse {
     private boolean valid;
     private String userId;

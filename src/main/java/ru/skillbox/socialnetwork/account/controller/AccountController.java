@@ -131,15 +131,17 @@ public class AccountController {
     public PageAccountDto searchAccountsByFilter(@RequestBody AccountByFilterDto filterDto) {
         log.info("🔍 [CONTROLLER] POST /searchByFilter - Поиск по фильтру");
 
+        // ✅ Вызываем сервис (он возвращает Page<AccountDto>)
         Page<AccountDto> resultPage = accountService.searchByFilter(filterDto);
 
+        // ✅ Конвертируем в PageAccountDto
         PageAccountDto pageDto = convertToPageAccountDto(resultPage);
 
         log.info("✅ [CONTROLLER] Найдено {} аккаунтов по фильтру", pageDto.totalElements());
         return pageDto;
     }
 
-
+    //
     @PostMapping("/find")
     @ResponseStatus(HttpStatus.OK)
     @Operation(summary = "Найти аккаунты по списку ID")
@@ -150,11 +152,23 @@ public class AccountController {
         return result;
     }
 
-    // POST /api/v1/account/accountIds → найти по списку ID
-    public Page<AccountDto> getAccountsByIds(@RequestParam("ids") List<UUID> ids, Pageable pageable) {
-        log.info("📋 GET /accountIds - Поиск по {} ID, page={}, size={}", ids.size(), pageable.getPageNumber(), pageable.getPageSize());
-        Page<AccountDto> result = accountService.getAccountsByIds(ids, pageable);
-        log.info("✅ Найдено {} аккаунтов", result.getContent().size());
+    // POST /api/v1/account/find → найти по списку ID
+    @GetMapping("/accountIds")
+    @ResponseStatus(HttpStatus.OK)
+    @Operation(summary = "Получить аккаунты по списку ID с пагинацией")
+    public PageAccountDto getAccountsByIds(
+            @RequestParam("ids") List<UUID> ids,
+            @RequestParam(name = "page", defaultValue = "0") int page,
+            @RequestParam(name = "size", defaultValue = "10") int size,
+            @RequestParam(name = "sort", required = false) List<String> sort) {
+
+        log.info("📋 GET /accountIds - Поиск по {} ID, page={}, size={}", ids.size(), page, size);
+
+        Pageable pageable = PageRequest.of(page, size, buildSort(sort));
+        Page<AccountDto> accountPage = accountService.getAccountsByIds(ids, pageable);
+
+        PageAccountDto result = convertToPageAccountDto(accountPage);
+        log.info("✅ Найдено {} аккаунтов", result.content().size());
         return result;
     }
 
@@ -193,17 +207,18 @@ public class AccountController {
     ) {
         log.info("📬 Получены параметры: {}", queryParams);
 
+        // Если есть "0=size=3", парсим её
         String rawParam = queryParams.get("0");
         if (rawParam != null && rawParam.contains("=")) {
             for (String pair : rawParam.split("&")) {
                 String[] parts = pair.split("=", 2);
                 if (parts.length == 2) {
-                    queryParams.put(parts[0], parts[1]);
+                    queryParams.put(parts[0], parts[1]); // size=3 → key="size", value="3"
                 }
             }
         }
 
-
+        // Теперь извлекаем нормальные значения
         List<UUID> ids = null;
         String author = queryParams.get("author");
         String firstName = queryParams.get("firstName");
@@ -306,20 +321,40 @@ public class AccountController {
         }
     }
 
-
+    /**
+     * Конвертация Page<AccountDto> → PageAccountDto
+     */
+//    private PageAccountDto convertToPageAccountDto(Page<AccountDto> page) {
+//        PageAccountDto dto = new PageAccountDto();
+//        dto.setContent(page.getContent());
+//        dto.setTotalElements(page.getTotalElements());
+//        dto.setTotalPages(page.getTotalPages());
+//        dto.setSize(page.getSize());
+//        dto.setNumber(page.getNumber());
+//        dto.setFirst(page.isFirst());
+//        dto.setLast(page.isLast());
+//        dto.setNumberOfElements(page.getNumberOfElements());
+//        dto.setEmpty(page.isEmpty());
+//
+//        // TODO: Добавить реализацию для sort и pageable объектов
+//        dto.setSort(new SortObject());
+//        dto.setPageable(new PageableObject());
+//
+//        return dto;
+//    }
     private PageAccountDto convertToPageAccountDto(Page<AccountDto> page) {
         return new PageAccountDto(
-                (int) page.getTotalElements(),
-                page.getTotalPages(),
-                page.getSize(),
-                page.getContent(),
-                page.getNumber(),
-                new SortObject(),
-                page.isFirst(),
-                page.isLast(),
-                page.getNumberOfElements(),
-                new PageableObject(),
-                page.isEmpty()
+                (int) page.getTotalElements(),  // Integer totalElements
+                page.getTotalPages(),           // Integer totalPages
+                page.getSize(),                 // Integer size
+                page.getContent(),              // List<AccountDto> content
+                page.getNumber(),               // Integer number
+                new SortObject(),               // SortObject sort (заглушка)
+                page.isFirst(),                 // Boolean first
+                page.isLast(),                  // Boolean last
+                page.getNumberOfElements(),     // Integer numberOfElements
+                new PageableObject(),           // PageableObject pageable (заглушка)
+                page.isEmpty()                  // Boolean empty
         );
     }
 }

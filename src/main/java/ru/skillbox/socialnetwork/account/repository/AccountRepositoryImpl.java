@@ -14,16 +14,17 @@ public interface AccountRepositoryImpl extends AccountRepository {
 
 
     default Page<AccountEntity> findByFilter(AccountSearchDto filter, Pageable pageable) {
-        return null;
+        // Используем JPQL с параметрами
+        return null; // Замени на реальную реализацию
     }
 
 
     default List<AccountEntity> findAllById(List<UUID> ids) {
-        return null;
+        return null; // Замени на реальную реализацию
     }
 
     @Override
     default List<AccountEntity> findByQuery(String query) {
-        return null;
+        return null; // Замени на реальную реализацию
     }
 }

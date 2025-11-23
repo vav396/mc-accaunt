@@ -11,7 +11,7 @@ import java.util.UUID;
 
 @Data
 public class AccountDto {
-    private UUID id;
+    private UUID id;  // ✅ Меняем String на UUID
 
     private String email;
     private String phone;
@@ -22,13 +22,16 @@ public class AccountDto {
     private String firstName;
     private String lastName;
 
-
+    // @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    // @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd['T'HH:mm:ss.SSS'Z']")
     @JsonDeserialize(using = CustomLocalDateDeserializer.class)
     private LocalDate birthDate;
 
+    // ✅ Формат как в документации: "2025-10-31T12:02:49.740Z"
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
     private LocalDateTime regDate;
 
+    // ✅ Формат как в документации: "2025-10-31T12:02:49.740Z"
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
     private LocalDateTime lastOnlineTime;
 
@@ -37,9 +40,11 @@ public class AccountDto {
     private Boolean isDeleted;
     private String photoName;
 
+    // ✅ Формат как в документации: "2025-10-31T12:02:49.740Z"
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
     private LocalDateTime createdOn;
 
+    // ✅ Формат как в документации: "2025-10-31T12:02:49.740Z"
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
     private LocalDateTime updatedOn;
 
